@@ -1,0 +1,51 @@
+{
+  "name": "lead-signal",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "tsx --test tests/unit/csv.test.ts tests/unit/osm.test.ts tests/unit/scoring.test.ts",
+    "test:scanner": "cross-env NODE_OPTIONS=--conditions=react-server PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright ALLOW_LOCAL_SCAN=true LIGHTHOUSE_ENABLED=false tsx --test tests/integration/scanner.test.ts",
+    "test:e2e": "cross-env PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright playwright test",
+    "test:lighthouse": "cross-env PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright tsx scripts/lighthouse-check.ts",
+    "browser:install": "cross-env PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright playwright install chromium"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.7.0",
+    "@shadcn/react": "0.3.0",
+    "chrome-launcher": "1.0.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "csv-parse": "7.0.2",
+    "lighthouse": "13.4.1",
+    "lucide-react": "1.35.0",
+    "next": "16.3.3",
+    "playwright": "1.62.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "robots-parser": "3.0.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "3.6.0",
+    "zod": "4.1.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "24.10.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "cross-env": "10.0.0",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.3.3",
+    "tailwindcss": "4.2.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}

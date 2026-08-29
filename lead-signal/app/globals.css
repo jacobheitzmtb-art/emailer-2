@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --font-sans: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --radius-sm: calc(var(--radius) * 0.7);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.25);
+  --radius-xl: calc(var(--radius) * 1.55);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+}
+
+:root {
+  --background: oklch(0.982 0.006 276);
+  --foreground: oklch(0.225 0.026 276);
+  --card: oklch(0.998 0.002 276);
+  --card-foreground: oklch(0.225 0.026 276);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.225 0.026 276);
+  --primary: oklch(0.435 0.19 277);
+  --primary-foreground: oklch(0.985 0.01 275);
+  --secondary: oklch(0.949 0.018 276);
+  --secondary-foreground: oklch(0.3 0.06 277);
+  --muted: oklch(0.955 0.01 276);
+  --muted-foreground: oklch(0.51 0.03 276);
+  --accent: oklch(0.93 0.035 276);
+  --accent-foreground: oklch(0.35 0.11 277);
+  --destructive: oklch(0.58 0.22 28);
+  --border: oklch(0.9 0.018 276);
+  --input: oklch(0.9 0.018 276);
+  --ring: oklch(0.55 0.16 277);
+  --sidebar: oklch(0.965 0.012 276);
+  --sidebar-foreground: oklch(0.31 0.035 276);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.17 0.025 276);
+  --foreground: oklch(0.96 0.012 276);
+  --card: oklch(0.21 0.03 276);
+  --card-foreground: oklch(0.96 0.012 276);
+  --popover: oklch(0.21 0.03 276);
+  --popover-foreground: oklch(0.96 0.012 276);
+  --primary: oklch(0.69 0.17 276);
+  --primary-foreground: oklch(0.16 0.03 276);
+  --secondary: oklch(0.27 0.035 276);
+  --secondary-foreground: oklch(0.96 0.012 276);
+  --muted: oklch(0.25 0.03 276);
+  --muted-foreground: oklch(0.72 0.03 276);
+  --accent: oklch(0.3 0.06 276);
+  --accent-foreground: oklch(0.96 0.012 276);
+  --destructive: oklch(0.68 0.19 26);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.68 0.14 276);
+  --sidebar: oklch(0.19 0.027 276);
+  --sidebar-foreground: oklch(0.93 0.015 276);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; }
+  body { @apply bg-background text-foreground antialiased; }
+  button, a { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2; }
+}
+
+.hero-card {
+  background:
+    radial-gradient(circle at 88% 18%, rgb(129 140 248 / 28%), transparent 34%),
+    linear-gradient(130deg, #171640 0%, #282465 52%, #3f3b91 100%);
+  box-shadow: 0 22px 50px -32px rgb(40 36 101 / 75%);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 0.75rem;
+  padding: 0.68rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: 150ms ease;
+}
+.nav-item:hover { background: var(--muted); color: var(--foreground); }
+.nav-item svg { width: 1rem; height: 1rem; }
+.nav-item span { margin-left: auto; font-size: 0.69rem; }
+.nav-item-active { background: var(--card); color: var(--primary); box-shadow: 0 1px 2px rgb(30 25 75 / 8%), inset 0 0 0 1px var(--border); }
+
+.score-ring {
+  --score: 75;
+  position: relative;
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border-radius: 999px;
+  background: conic-gradient(var(--primary) calc(var(--score) * 1%), var(--muted) 0);
+}
+.score-ring::after { content: ""; position: absolute; inset: 4px; border-radius: inherit; background: var(--card); }
+.score-ring span { position: relative; z-index: 1; font-size: 0.75rem; font-weight: 700; }
